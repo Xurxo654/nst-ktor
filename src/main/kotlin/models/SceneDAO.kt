@@ -11,20 +11,8 @@ data class SceneDAO (
 }
 
 fun SceneDAO.applyChanges(update: SceneUpdateRequest): SceneDAO {
-    val description = when {
-        update.description == null -> this.description
-        update.description.isEmpty() -> null
-        else -> update.description
-    }
-    val rating = when {
-        update.rating == null -> this.rating
-        update.rating.isEmpty() -> null
-        else -> update.rating.toInt()
-    }
-    val releaseDate = when {
-        update.releaseDate == null -> this.releaseDate
-        update.releaseDate.isEmpty() -> null
-        else -> update.releaseDate
-    }
+    val description = this.description.updateValue(update.description)
+    val rating = this.rating.toString().updateValue(update.rating)?.toInt()
+    val releaseDate = this.releaseDate.updateValue(update.releaseDate)
     return this.copy(description = description, rating = rating, releaseDate = releaseDate)
 }

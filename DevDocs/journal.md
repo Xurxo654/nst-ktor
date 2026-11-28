@@ -80,3 +80,5 @@ Decided the current approach to updating will be to utilize an update request wi
 # 26-11-28
 - Created tests for patch and delete endpoints on people
 - Implemented people endpoints
+- Optimized imports on `SceneTest`
+- Refactored `SceneDAO` to utilize helper function

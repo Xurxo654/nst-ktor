@@ -5,18 +5,13 @@ import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.client.request.*
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
-import io.ktor.server.application.Application
-import io.ktor.server.plugins.di.dependencies
 import io.ktor.server.testing.*
 import nst.api.models.Scene
 import nst.api.models.SceneCreationRequest
 import nst.api.models.SceneUpdateRequest
 import nst.api.models.Studio
-import nst.api.repositories.ListSceneRepository
-import nst.api.repositories.ListStudioRepository
-import nst.api.repositories.SceneRepository
-import nst.api.repositories.StudioRepository
-import kotlin.test.*
+import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class SceneTest {
 
