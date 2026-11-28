@@ -8,6 +8,7 @@ import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.testing.*
 import nst.api.models.Person
 import nst.api.models.PersonCreateRequest
+import nst.api.models.PersonUpdateRequest
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
@@ -138,5 +139,56 @@ class PeopleTest {
             null
         )
         assertContains(people, malena)
+    }
+
+    @Test
+    fun `should update a person`() = testApplication {
+        application {
+            configureTestApp()
+        }
+        val client = createClient {
+            install(ContentNegotiation) {
+                json()
+            }
+        }
+        val request = PersonUpdateRequest(
+            null,
+            "",
+            null,
+            null,
+            "Green"
+
+        )
+        val response = client.patch("/people/1") {
+            header(HttpHeaders.ContentType, ContentType.Application.Json)
+            setBody(request)
+        }
+        assertEquals(HttpStatusCode.OK, response.status)
+        val expected = Person(
+            1,
+            "Ashley Adams",
+            null,
+            "US",
+            167,
+            "Green"
+        )
+        val actual = client.get("/people/1").body<Person>()
+        assertEquals(expected, actual)
+    }
+
+    @Test
+    fun `should delete a person`() = testApplication {
+        application {
+            configureTestApp()
+        }
+        val client = createClient {
+            install(ContentNegotiation) {
+                json()
+            }
+        }
+        val response = client.delete("/people/1")
+        assertEquals(HttpStatusCode.NoContent, response.status)
+        val getRequest = client.get("/people/1")
+        assertEquals(HttpStatusCode.NotFound, getRequest.status)
     }
 }

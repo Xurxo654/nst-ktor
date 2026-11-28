@@ -19,3 +19,12 @@ data class PersonCreateRequest(
     val birthCountry: String?,
     val heightCM: Int?,
     val eyeColor: String?)
+
+@Serializable
+data class PersonUpdateRequest(
+    val name: String?,
+    val birthDate: String?,
+    val birthCountry: String?,
+    val heightCM: Int?,
+    val eyeColor: String?
+)
