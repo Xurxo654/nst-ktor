@@ -79,3 +79,4 @@ Decided the current approach to updating will be to utilize an update request wi
 - Created Get and post tests for people
 # 26-11-28
 - Created tests for patch and delete endpoints on people
+- Implemented people endpoints
