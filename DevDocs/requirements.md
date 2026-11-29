@@ -33,3 +33,16 @@
 - [x] application needs a post endpoint to create a person
 - [x] application needs a patch endpoint to allow updating people
 - [x] application needs a delete endpoint to delete a person
+# Media
+- [ ] Application needs a data type for representing people
+- [ ] media should have properties
+  - [ ] type: gif, image, clip
+  - [ ] original file name and parent folder
+  - [ ] url
+  - [ ] rating
+  - [ ] reviewed
+- [ ] Application needs a get endpoint to retrieve a single media by ID
+- [ ] Application needs a get endpoint to retrieve all media
+- [ ] application needs a post endpoint to create a media
+- [ ] application needs a patch endpoint to allow updating media
+- [ ] application needs a delete endpoint to delete a media

@@ -78,7 +78,11 @@ Decided the current approach to updating will be to utilize an update request wi
 - Refactored test code
 - Created Get and post tests for people
 # 26-11-28
+## Progress
 - Created tests for patch and delete endpoints on people
 - Implemented people endpoints
 - Optimized imports on `SceneTest`
 - Refactored `SceneDAO` to utilize helper function
+# 26-11-29
+## Progress
+- created requirements for media
