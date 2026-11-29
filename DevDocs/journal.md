@@ -86,3 +86,4 @@ Decided the current approach to updating will be to utilize an update request wi
 # 26-11-29
 ## Progress
 - created requirements for media
+- created media data type
