@@ -87,3 +87,7 @@ Decided the current approach to updating will be to utilize an update request wi
 ## Progress
 - created requirements for media
 - created media data type
+# 26-12-01
+## Progress
+- Created models for media to support tests
+- Created tests for media requirements

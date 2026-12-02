@@ -12,3 +12,11 @@ data class Media(
     val rating: Int?,
     val reviewed: Boolean = false
 )
+
+data class MediaCreateRequest(
+    val type: String,
+    val originalName: String,
+    val url: String,
+)
+
+data class MediaUpdateRequest(val rating: Int?)
