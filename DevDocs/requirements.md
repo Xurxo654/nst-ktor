@@ -41,8 +41,8 @@
   - [x] url
   - [x] rating
   - [x] reviewed
-- [ ] Application needs a get endpoint to retrieve a single media by ID
-- [ ] Application needs a get endpoint to retrieve all media
-- [ ] application needs a post endpoint to create a media
-- [ ] application needs a patch endpoint to allow updating media
-- [ ] application needs a delete endpoint to delete a media
+- [x] Application needs a get endpoint to retrieve a single media by ID
+- [x] Application needs a get endpoint to retrieve all media
+- [x] application needs a post endpoint to create a media
+- [x] application needs a patch endpoint to allow updating media
+- [x] application needs a delete endpoint to delete a media

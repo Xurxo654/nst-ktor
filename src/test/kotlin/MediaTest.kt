@@ -1,17 +1,11 @@
 package nst.api
 
-import io.ktor.client.call.body
-import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
-import io.ktor.client.request.delete
-import io.ktor.client.request.get
-import io.ktor.client.request.header
-import io.ktor.client.request.patch
-import io.ktor.client.request.post
-import io.ktor.client.request.request
-import io.ktor.client.request.setBody
+import io.ktor.client.call.*
+import io.ktor.client.plugins.contentnegotiation.*
+import io.ktor.client.request.*
 import io.ktor.http.*
-import io.ktor.serialization.kotlinx.json.json
-import io.ktor.server.testing.testApplication
+import io.ktor.serialization.kotlinx.json.*
+import io.ktor.server.testing.*
 import nst.api.models.Media
 import nst.api.models.MediaCreateRequest
 import nst.api.models.MediaType
@@ -85,7 +79,7 @@ class MediaTest {
                 json()
             }
         }
-        val request = MediaCreateRequest("clip", "/GW-753.mp4", "url")
+        val request = MediaCreateRequest("CLIP", "/GW-753.mp4", "url")
         val response = client.post("/media") {
             header(HttpHeaders.ContentType, ContentType.Application.Json)
             setBody(request)
@@ -95,10 +89,11 @@ class MediaTest {
             "media3",
             MediaType.CLIP,
             "/GW-753.mp4",
-            "url",
+            "media3",
             null
         )
-        val media = response.body<List<Media>>()
+        val getResponse = client.get("/media")
+        val media = getResponse.body<List<Media>>()
         assertContains(media, expected)
     }
 
@@ -144,7 +139,7 @@ class MediaTest {
             "media1",
             10
         )
-        assertEquals(expected, response.body<Media>())
+        assertEquals(expected, getResponse.body<Media>())
     }
 
     @Test

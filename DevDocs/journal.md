@@ -91,3 +91,5 @@ Decided the current approach to updating will be to utilize an update request wi
 ## Progress
 - Created models for media to support tests
 - Created tests for media requirements
+- Media endpoints implemented
+- fixed error in media tests
