@@ -93,3 +93,10 @@ Decided the current approach to updating will be to utilize an update request wi
 - Created tests for media requirements
 - Media endpoints implemented
 - fixed error in media tests
+# 26-12-3
+## Research
+Trying to figure out my classification system for what is in the media has been the big challenge every iteration of this application. I've tried different structured entities, flat tags, categorized tags and hierarchical tags. When I tried structured entities I found that I ended up with too many sparsely populated fields. Flat and categorized tags had too much repetition as I was adding variations of the same tag to cover the right level of detail. That led me to hierarchical tags which helped with the repetition but put a lot of burden on how tags could be related to each other. It ultimately had all of the flat tags assigned to entities in the background too.
+
+This time I am going to try a hybrid approach. Structured entities and properties for common consistent details and tags for less common or varied details. For instance a person hair entity would have properties like length and primary color and use tags for style. They could be used in combination as well. Hair color could have a property exotic that captures all unnatural hair colors and a tag for blue hair or green hair. Then if the tag become prevalent enough it can be migrated into a property later.
+
+The next challenge is to start coming up with my starting entities and their properties.

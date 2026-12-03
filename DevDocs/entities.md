@@ -1,0 +1,45 @@
+# Appearance
+- hair color
+  - Blonde
+  - Dark Blond
+  - Medium brown
+  - Dark Brown
+  - Black
+  - Auburn
+  - Red
+  - Gray White
+  - Exotic (catch all for dyed colors)
+- hair length
+  - Bald
+  - buzz
+  - short (ear to chin length)
+  - medium (Chin to Shoulder)
+  - Long (Shoulder to Bra Band)
+  - Extra Long (Longer than bra band)
+  - Unknown (can't be determined in picture)
+- hairstyle
+  - tags
+    - Wet hair
+    - bun
+    - ponytail
+- breast size
+  - Small (AA-A cup)
+  - Medium (B-C cup)
+  - large (D-DD)
+  - Extra large (F and larger)
+- Breast type
+  - Natural
+  - Augmented
+- breast visibility
+  - fully covered
+  - Cleavage
+  - Side boob
+  - underboob
+  - fully exposed
+- tags
+  - tan
+  - pale
+  - tan lines
+  - wet skin
+  - oiled skin
+  - 
