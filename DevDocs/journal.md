@@ -1,6 +1,6 @@
 # 26-11-12
 ## Introduction
-This is my attempt to make the naughty stuff and things api utilizing kotlin and ktor. Although I still need to make a lot of decisions regarding the tagging system, I wanted to get the project started as I learn more about ktor. Over the course of working on this, I expect a lot to change and that is alright. One of my goals in this project is to maintain a requirements document to keep track of what I need the api to do. These requirements will start from the endpoints and work their way through implementation. I will use placeholders and static data while developing the dynamic way data will be processed by the system. This will hopefully lead to a very testable system and ultimately a well defined db schema before I make a database.
+This is my attempt to make the naughty stuff and things api utilizing kotlin and Ktor. Although I still need to make a lot of decisions regarding the tagging system, I wanted to get the project started as I learn more about Ktor. Over the course of working on this, I expect a lot to change and that is alright. One of my goals in this project is to maintain a requirements document to keep track of what I need the api to do. These requirements will start from the endpoints and work their way through implementation. I will use placeholders and static data while developing the dynamic way data will be processed by the system. This will hopefully lead to a very testable system and ultimately a well-defined db schema before I make a database.
 ## Progress
 - Started requirements for Studio
 - Started Implementation and testing for studio requirements 
@@ -48,7 +48,7 @@ While trying to make a simple list based implementation of my `SceneRepository` 
 While performing the refactor of `Routing` I first tried to resolve the repositories in the new `xxRoutes` files but that would have required making the functions suspend. 
 I found a simple solution that involved using a property delegate.
 But ultimately decided to stick with resolving the DI in my `Routing` file and passing them to the `xxRoutes`.
-I chose this approach because it kept my DI in a single place and I was worried that the property delegate approach might need more set up when testing the code.
+I chose this approach because it kept my DI in a single place, and I was worried that the property delegate approach might need more set up when testing the code.
 ```kotlin
 // example of property delegate
 fun Route.studioRoutes() {
@@ -103,3 +103,7 @@ The next challenge is to start coming up with my starting entities and their pro
 ## Progress
 - created requirements for tag and person media
 - started writing tests for tag
+# 26-12-4
+## Progress
+- finished writing tests for tag
+- 
