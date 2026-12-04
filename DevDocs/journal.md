@@ -100,3 +100,6 @@ Trying to figure out my classification system for what is in the media has been 
 This time I am going to try a hybrid approach. Structured entities and properties for common consistent details and tags for less common or varied details. For instance a person hair entity would have properties like length and primary color and use tags for style. They could be used in combination as well. Hair color could have a property exotic that captures all unnatural hair colors and a tag for blue hair or green hair. Then if the tag become prevalent enough it can be migrated into a property later.
 
 The next challenge is to start coming up with my starting entities and their properties.
+## Progress
+- created requirements for tag and person media
+- started writing tests for tag

@@ -52,7 +52,7 @@
 - [ ] application needs a get endpoint to retrieve all tags
 - [ ] application needs a get endpoint to retrieve tags by category
 - [ ] application needs a post endpoint to create a new tag
-- [ ] application needs a delete endpoint to delet a tag
+- [ ] application needs a delete endpoint to delete a tag
 # Person_Media
 - [ ] application needs a data type for a person appearing in media
 - [ ] it should track the physical appearance of the person
