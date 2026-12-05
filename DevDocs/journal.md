@@ -106,4 +106,6 @@ The next challenge is to start coming up with my starting entities and their pro
 # 26-12-4
 ## Progress
 - finished writing tests for tag
-- 
+# 26-12-5
+## Progress
+- implemented tag requirements

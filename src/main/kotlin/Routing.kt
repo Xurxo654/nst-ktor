@@ -10,6 +10,7 @@ import nst.api.routes.mediaRoutes
 import nst.api.routes.peopleRoutes
 import nst.api.routes.sceneRoutes
 import nst.api.routes.studioRoutes
+import nst.api.routes.tagRoutes
 
 suspend fun Application.configureRouting() {
     val sceneRepository = dependencies.resolve<SceneRepository>()
@@ -20,6 +21,7 @@ suspend fun Application.configureRouting() {
         sceneRoutes(sceneRepository, studioRepository)
         peopleRoutes()
         mediaRoutes()
+        tagRoutes()
         staticResources("/static", "static")
     }
 }

@@ -47,12 +47,12 @@
 - [x] application needs a patch endpoint to allow updating media
 - [x] application needs a delete endpoint to delete a media
 # Tag
-- [ ] application needs a tag entity
-- [ ] application needs a get endpoint to retrieve a single tag by id
-- [ ] application needs a get endpoint to retrieve all tags
-- [ ] application needs a get endpoint to retrieve tags by category
-- [ ] application needs a post endpoint to create a new tag
-- [ ] application needs a delete endpoint to delete a tag
+- [x] application needs a tag entity
+- [x] application needs a get endpoint to retrieve a single tag by id
+- [x] application needs a get endpoint to retrieve all tags
+- [x] application needs a get endpoint to retrieve tags by category
+- [x] application needs a post endpoint to create a new tag
+- [x] application needs a delete endpoint to delete a tag
 # Person_Media
 - [ ] application needs a data type for a person appearing in media
 - [ ] it should track the physical appearance of the person
