@@ -112,3 +112,4 @@ Person Media is a join that is going to evolve over time so I determined it is b
 ## Progress
 - implemented tag requirements
 - Created base tests for `PersonMedia`
+- Created hair structured entity
