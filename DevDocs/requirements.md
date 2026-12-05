@@ -60,5 +60,6 @@
   - [ ] breast details
   - [ ] tags
 - [ ] application needs a post endpoint to create a person media
+  - [ ] Should not create a duplicate for a media and person
 - [ ] application needs a patch endpoint to modify a person media
 - [ ] application needs a delete endpoint to delete a person media

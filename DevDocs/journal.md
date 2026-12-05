@@ -107,5 +107,8 @@ The next challenge is to start coming up with my starting entities and their pro
 ## Progress
 - finished writing tests for tag
 # 26-12-5
+## Decisions
+Person Media is a join that is going to evolve over time so I determined it is best to start with the bare essentials for the class and will add as I come up with the additional requirements. The overall requirements will just slow me down. The key is to allow for this evolution over time. For testing I'll need to test the minimum to confirm appropriate behavior. A full test of the object should also be incorporated to that I can ensure it is unaffected by the changes. that will be one test that needs to update as the class grows.
 ## Progress
 - implemented tag requirements
+- Created base tests for `PersonMedia`
