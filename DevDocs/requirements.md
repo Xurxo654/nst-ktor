@@ -46,6 +46,8 @@
 - [x] application needs a post endpoint to create a media
 - [x] application needs a patch endpoint to allow updating media
 - [x] application needs a delete endpoint to delete a media
+- [ ] application needs an endpoint to create a new media from a file
+- [ ] application needs an endpoint to bulk create media from a folder of files
 # Tag
 - [x] application needs a tag entity
 - [x] application needs a get endpoint to retrieve a single tag by id
@@ -63,3 +65,8 @@
   - [ ] Should not create a duplicate for a media and person
 - [ ] application needs a patch endpoint to modify a person media
 - [ ] application needs a delete endpoint to delete a person media
+# File Storage
+- [ ] Pictures should be stored as webp
+- [ ] Pictures should have a maximum dimension of 1200px
+- [ ] Pictures should maintain their aspect ratio
+- [ ] Pictures are renamed to {sha}.webp to prevent duplicates

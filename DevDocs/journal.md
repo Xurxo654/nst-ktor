@@ -113,3 +113,8 @@ Person Media is a join that is going to evolve over time so I determined it is b
 - implemented tag requirements
 - Created base tests for `PersonMedia`
 - Created hair structured entity
+# 26-12-08
+## Decisions
+Rather than get bogged down by the tagging details now, I want to move on to the media storage and serving. Then I can get into using the core features of the app and building and refining the tagging system as I go. starting simple and structuring as common tags develop. I'm going to start with a development implementation of the storage service that stores the files locally.
+## Progress
+- started requirements for file storage or media
