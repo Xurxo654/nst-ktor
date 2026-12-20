@@ -121,3 +121,4 @@ Rather than get bogged down by the tagging details now, I want to move on to the
 # 26-12-19
 ## Progress
 - Created requirements for image file endpoint
+- Created test for image file endpoint
