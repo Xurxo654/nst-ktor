@@ -126,3 +126,6 @@ Rather than get bogged down by the tagging details now, I want to move on to the
 ## Progress
 - implemented default image endpoint
 - fixed bugs in test
+- Created storage service for handling image get requests
+- Refactored ImageRoutes to use StorageService
+- 
