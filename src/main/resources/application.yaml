@@ -4,4 +4,5 @@ ktor:
   application:
     modules:
       - nst.api.SerializationKt.configureSerialization
+      - nst.api.DIKt.configureDependencyInjection
       - nst.api.RoutingKt.configureRouting

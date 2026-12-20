@@ -6,6 +6,7 @@ import io.ktor.server.http.content.*
 import io.ktor.server.plugins.di.dependencies
 import nst.api.repositories.SceneRepository
 import nst.api.repositories.StudioRepository
+import nst.api.routes.imageRoutes
 import nst.api.routes.mediaRoutes
 import nst.api.routes.peopleRoutes
 import nst.api.routes.sceneRoutes
@@ -22,6 +23,7 @@ suspend fun Application.configureRouting() {
         peopleRoutes()
         mediaRoutes()
         tagRoutes()
+        imageRoutes()
         staticResources("/static", "static")
     }
 }

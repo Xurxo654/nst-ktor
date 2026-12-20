@@ -71,6 +71,6 @@
 - [ ] Pictures should maintain their aspect ratio
 - [ ] Pictures are renamed to {sha}.webp to prevent duplicates
 # Image Files Endpoint
-- [ ] Application needs an endpoint to get image files
-- [ ] Application should deliver a default file if the requested image file is not found
+- [x] Application needs an endpoint to get image files
+- [x] Application should deliver a default file if the requested image file is not found
 

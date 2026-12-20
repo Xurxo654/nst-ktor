@@ -7,6 +7,7 @@ import io.ktor.client.statement.readRawBytes
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.testing.testApplication
 import kotlin.test.Test
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 
 class ImageFileTest {
@@ -21,9 +22,10 @@ class ImageFileTest {
                 json()
             }
         }
-        val response = client.get("images/123s.jpg")
+        val response = client.get("/images/123s.jpg")
         assertEquals(HttpStatusCode.OK, response.status)
         val image = response.readRawBytes()
-        assertEquals(this::class.java.getResource("images/1-1.png")?.readBytes(), image)
+        val expected = this::class.java.getResourceAsStream("/images/1-1.png")?.readBytes()
+        assertContentEquals(expected, image)
     }
 }

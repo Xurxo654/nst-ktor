@@ -122,3 +122,7 @@ Rather than get bogged down by the tagging details now, I want to move on to the
 ## Progress
 - Created requirements for image file endpoint
 - Created test for image file endpoint
+# 26-12-20
+## Progress
+- implemented default image endpoint
+- fixed bugs in test
