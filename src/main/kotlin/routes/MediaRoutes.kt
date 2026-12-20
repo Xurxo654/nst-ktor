@@ -1,55 +1,71 @@
 package nst.api.routes
 
 import io.ktor.http.*
+import io.ktor.http.content.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
+import io.ktor.utils.io.*
+import kotlinx.io.readByteArray
 import kotlinx.serialization.SerializationException
 import nst.api.models.Media
-import nst.api.models.MediaCreateRequest
 import nst.api.models.MediaType
 import nst.api.models.MediaUpdateRequest
+import nst.api.repositories.MediaRepository
+import nst.api.services.StorageService
+import java.util.*
 
 
 fun Route.mediaRoutes() {
-    val mediaList = mutableListOf<Media>(
-        Media(
-            "media1",
-            MediaType.IMAGE,
-            "/GW-125347.jpg",
-            "media1",
-            7
-        ),Media(
-            "media2",
-            MediaType.GIF,
-            "/WY-14572.gif",
-            "media2",
-            6
-        )
-    )
+    val mediaRepository = MediaRepository()
+    val storageService = StorageService("C:\\nst-dev\\media")
     route("/media") {
         get {
-            call.respond(mediaList.toList())
+            call.respond(mediaRepository.getMedia())
         }
         get("/{id}") {
             val id = call.parameters["id"]?:return@get call.respond(HttpStatusCode.BadRequest)
-            val media = mediaList.find { media -> media.id == id } ?: return@get call.respond(HttpStatusCode.NotFound)
+            val media = mediaRepository.getMediaById(id) ?: return@get call.respond(HttpStatusCode.NotFound)
             call.respond(media)
         }
         post {
+            var requestType: MediaType? = null
+            var mediaFile: PartData.FileItem? = null
+            val multipart = call.receiveMultipart()
+
+            multipart.forEachPart { part ->
+                when (part) {
+                    is PartData.FormItem -> if (part.name == "type") {
+                        val value = part.value.trim()
+                        if (value.isNotBlank()) {
+                            requestType = MediaType.entries.firstOrNull { it.name == value }
+                        }
+                    }
+                    is PartData.FileItem -> if (part.name == "file") {
+                        mediaFile = part
+                    }
+                    else -> {}
+                }
+                part.release()
+            }
+            if (mediaFile == null || requestType == null)  return@post call.respond(HttpStatusCode.BadRequest)
+            val fileName = mediaFile.originalFileName
+            val ext = fileName?.substringAfterLast('.', missingDelimiterValue = "")
+            if (fileName == null || !listOf(".webp", ".jpg", ".gif", ".mp4").contains(ext)) return@post call.respond(HttpStatusCode.BadRequest)
+
             try {
-                val request = call.receive<MediaCreateRequest>()
-                val type = MediaType.valueOf(request.type)
-                val id = mediaList.maxBy { it.id }.id.filter { it.isDigit() }.toInt() + 1
+                val id = UUID.randomUUID().toString()
                 val media = Media(
-                    id ="media$id",
-                    type = type,
-                    originalName = request.originalName,
-                    url = "media$id",
+                    id = id,
+                    type = requestType!!,
+                    originalName = fileName,
+                    url = "$id.$ext",
                     rating = null
                 )
-                mediaList.add(media)
-                call.respond(HttpStatusCode.Created)
+                mediaRepository.addMedia(media)
+                storageService.putMedia("$id.$ext", mediaFile.provider().readBuffer().readByteArray())
+
+                call.respond(HttpStatusCode.Created, id)
             } catch (_: SerializationException) {
                 call.respond(HttpStatusCode.BadRequest)
             } catch(_: IllegalArgumentException) {
@@ -60,11 +76,7 @@ fun Route.mediaRoutes() {
             try {
                 val id = call.parameters["id"] ?: return@patch call.respond(HttpStatusCode.BadRequest)
                 val request = call.receive<MediaUpdateRequest>()
-                val original =
-                    mediaList.find { media -> media.id == id } ?: return@patch call.respond(HttpStatusCode.NotFound)
-                val updated = original.copy(rating = request.rating)
-                mediaList.removeIf { media -> media.id == id }
-                mediaList.add(updated)
+                mediaRepository.updateMedia(id, request)
                 call.respond(HttpStatusCode.OK)
             } catch (_: SerializationException) {
                 call.respond(HttpStatusCode.BadRequest)
@@ -72,7 +84,7 @@ fun Route.mediaRoutes() {
         }
         delete("/{id}") {
             val id = call.parameters["id"] ?: return@delete call.respond(HttpStatusCode.BadRequest)
-            mediaList.removeIf { media -> media.id == id }
+            mediaRepository.removeMedia(id)
             call.respond(HttpStatusCode.NoContent)
         }
     }

@@ -26,13 +26,13 @@ class MediaTest {
                 json()
             }
         }
-        val response = client.get("/media/media1")
+        val response = client.get("/media/bbd10a73-419e-47eb-81d2-8e727ef6e1ad")
         assertEquals(HttpStatusCode.OK, response.status)
         val expected = Media(
-            "media1",
+            "bbd10a73-419e-47eb-81d2-8e727ef6e1ad",
             MediaType.IMAGE,
             "/GW-125347.jpg",
-            "media1",
+            "bbd10a73-419e-47eb-81d2-8e727ef6e1ad.jpg",
             7
         )
         val actual = response.body<Media>()
@@ -53,18 +53,18 @@ class MediaTest {
         assertEquals(HttpStatusCode.OK, response.status)
         val expected = listOf(
             Media(
-            "media1",
-            MediaType.IMAGE,
-            "/GW-125347.jpg",
-            "media1",
-            7
+                "bbd10a73-419e-47eb-81d2-8e727ef6e1ad",
+                MediaType.IMAGE,
+                "/GW-125347.jpg",
+                "bbd10a73-419e-47eb-81d2-8e727ef6e1ad.jpg",
+                7
             ),Media(
-            "media2",
-            MediaType.GIF,
-            "/WY-14572.gif",
-            "media2",
-            6
-        ))
+                "d9be2a34-bfcc-4e4e-af57-51318a6509d4",
+                MediaType.GIF,
+                "/WY-14572.gif",
+                "d9be2a34-bfcc-4e4e-af57-51318a6509d4",
+                6
+            ))
         val actual = response.body<List<Media>>()
         assertEquals(expected, actual)
     }
@@ -125,18 +125,18 @@ class MediaTest {
                 json()
             }
         }
-        val response = client.patch("/media/media1") {
+        val response = client.patch("/media/bbd10a73-419e-47eb-81d2-8e727ef6e1ad") {
             header(HttpHeaders.ContentType, ContentType.Application.Json)
             setBody(MediaUpdateRequest(10))
         }
         assertEquals(HttpStatusCode.OK, response.status)
-        val getResponse = client.get("/media/media1")
+        val getResponse = client.get("/media/bbd10a73-419e-47eb-81d2-8e727ef6e1ad")
         assertEquals(HttpStatusCode.OK, getResponse.status)
         val expected = Media(
-            "media1",
+            "bbd10a73-419e-47eb-81d2-8e727ef6e1ad",
             MediaType.IMAGE,
             "/GW-125347.jpg",
-            "media1",
+            "bbd10a73-419e-47eb-81d2-8e727ef6e1ad.jpg",
             10
         )
         assertEquals(expected, getResponse.body<Media>())

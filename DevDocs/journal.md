@@ -128,4 +128,7 @@ Rather than get bogged down by the tagging details now, I want to move on to the
 - fixed bugs in test
 - Created storage service for handling image get requests
 - Refactored ImageRoutes to use StorageService
-- 
+- Created Media Repository to better match database implementation
+- Refactored MediaRoutes to use Media Repository
+## ToDo
+- Update tests of MediaRoutes post endpoints
