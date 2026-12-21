@@ -17,11 +17,4 @@ data class Media(
 )
 
 @Serializable
-data class MediaCreateRequest(
-    val type: String,
-    val originalName: String,
-    val url: String,
-)
-
-@Serializable
 data class MediaUpdateRequest(val rating: Int?)

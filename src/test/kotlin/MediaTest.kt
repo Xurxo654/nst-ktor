@@ -3,6 +3,9 @@ package nst.api
 import io.ktor.client.call.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.client.request.*
+import io.ktor.client.request.forms.MultiPartFormDataContent
+import io.ktor.client.request.forms.formData
+import io.ktor.client.statement.readRawBytes
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.testing.*
@@ -10,8 +13,10 @@ import nst.api.models.Media
 import nst.api.models.MediaCreateRequest
 import nst.api.models.MediaType
 import nst.api.models.MediaUpdateRequest
+import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertContains
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 
 class MediaTest {
@@ -79,22 +84,29 @@ class MediaTest {
                 json()
             }
         }
-        val request = MediaCreateRequest("CLIP", "/GW-753.mp4", "url")
+        val fileBytes = this::class.java.classLoader
+            .getResourceAsStream("images/mmtest.webp")!!
+            .use { it.readBytes() }
+
         val response = client.post("/media") {
-            header(HttpHeaders.ContentType, ContentType.Application.Json)
-            setBody(request)
+            setBody(
+                MultiPartFormDataContent(
+                    formData {
+                        append("mediaType", "IMAGE")
+                        append("file", fileBytes,
+                            Headers.build {
+                                append(HttpHeaders.ContentType, "image/webp")
+                                append(HttpHeaders.ContentDisposition, "filename=\"mmtest.webp\"")
+                            })
+                    }
+                )
+            )
         }
         assertEquals(HttpStatusCode.Created, response.status)
-        val expected = Media(
-            "media3",
-            MediaType.CLIP,
-            "/GW-753.mp4",
-            "media3",
-            null
-        )
-        val getResponse = client.get("/media")
-        val media = getResponse.body<List<Media>>()
-        assertContains(media, expected)
+        val id = response.body<String>()
+        val response2 = client.get("/images/$id.webp")
+        val actual = response2.readRawBytes()
+        assertContentEquals(fileBytes, actual)
     }
 
     @Test
@@ -107,10 +119,23 @@ class MediaTest {
                 json()
             }
         }
-        val request = MediaCreateRequest("Video", "/GW-753.mp4", "url")
+        val fileBytes = this::class.java.classLoader
+            .getResourceAsStream("images/mmtest.webp")!!
+            .use { it.readBytes() }
+
         val response = client.post("/media") {
-            header(HttpHeaders.ContentType, ContentType.Application.Json)
-            setBody(request)
+            setBody(
+                MultiPartFormDataContent(
+                    formData {
+                        append("mediaType", "IMAGET")
+                        append("file", fileBytes,
+                            Headers.build {
+                                append(HttpHeaders.ContentType, "image/webp")
+                                append(HttpHeaders.ContentDisposition, "filename=\"mmtest.webp\"")
+                            })
+                    }
+                )
+            )
         }
         assertEquals(HttpStatusCode.BadRequest, response.status)
     }

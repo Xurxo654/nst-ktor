@@ -43,10 +43,9 @@
   - [x] reviewed
 - [x] Application needs a get endpoint to retrieve a single media by ID
 - [x] Application needs a get endpoint to retrieve all media
-- [x] application needs a post endpoint to create a media
 - [x] application needs a patch endpoint to allow updating media
 - [x] application needs a delete endpoint to delete a media
-- [ ] application needs an endpoint to create a new media from a file
+- [x] application needs an endpoint to create a new media from a file
 - [ ] application needs an endpoint to bulk create media from a folder of files
 # Tag
 - [x] application needs a tag entity

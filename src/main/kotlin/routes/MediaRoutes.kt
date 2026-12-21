@@ -30,40 +30,41 @@ fun Route.mediaRoutes() {
         }
         post {
             var requestType: MediaType? = null
-            var mediaFile: PartData.FileItem? = null
+            var mediaFile: ByteArray? = null
+            var filename: String? = null
             val multipart = call.receiveMultipart()
 
             multipart.forEachPart { part ->
                 when (part) {
-                    is PartData.FormItem -> if (part.name == "type") {
+                    is PartData.FormItem -> if (part.name == "mediaType") {
                         val value = part.value.trim()
                         if (value.isNotBlank()) {
                             requestType = MediaType.entries.firstOrNull { it.name == value }
                         }
                     }
                     is PartData.FileItem -> if (part.name == "file") {
-                        mediaFile = part
+                        filename = part.originalFileName
+                        mediaFile = part.provider().toByteArray()
                     }
                     else -> {}
                 }
                 part.release()
             }
             if (mediaFile == null || requestType == null)  return@post call.respond(HttpStatusCode.BadRequest)
-            val fileName = mediaFile.originalFileName
-            val ext = fileName?.substringAfterLast('.', missingDelimiterValue = "")
-            if (fileName == null || !listOf(".webp", ".jpg", ".gif", ".mp4").contains(ext)) return@post call.respond(HttpStatusCode.BadRequest)
+            val ext = filename?.substringAfterLast('.', missingDelimiterValue = "")
+            if (filename == null || !listOf("webp", "jpg", "gif", "mp4").contains(ext)) return@post call.respond(HttpStatusCode.BadRequest)
 
             try {
                 val id = UUID.randomUUID().toString()
                 val media = Media(
                     id = id,
                     type = requestType!!,
-                    originalName = fileName,
+                    originalName = filename!!,
                     url = "$id.$ext",
                     rating = null
                 )
                 mediaRepository.addMedia(media)
-                storageService.putMedia("$id.$ext", mediaFile.provider().readBuffer().readByteArray())
+                storageService.putMedia("$id.$ext", mediaFile)
 
                 call.respond(HttpStatusCode.Created, id)
             } catch (_: SerializationException) {

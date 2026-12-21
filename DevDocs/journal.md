@@ -132,3 +132,6 @@ Rather than get bogged down by the tagging details now, I want to move on to the
 - Refactored MediaRoutes to use Media Repository
 ## ToDo
 - Update tests of MediaRoutes post endpoints
+# 26-12-21
+## Progress
+- updated tests of MediaRoutes based on new approach
