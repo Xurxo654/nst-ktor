@@ -10,14 +10,14 @@ class ListStudioRepository: StudioRepository {
         Studio("MetArtX", "MAX"),
         Studio("Web Young", "WY")
     )
-    override fun allStudios(): List<Studio> = studios
+    override suspend fun allStudios(): List<Studio> = studios
 
-    override fun addStudio(studio: Studio) {
+    override suspend fun addStudio(studio: Studio) {
         if (studios.map { it.code }.contains(studio.code)) {
             throw IllegalArgumentException("${studio.code} already in use")
         }
         studios.add(studio)
     }
 
-    override fun getStudio(code: String): Studio? = studios.find { it.code == code }
+    override suspend fun getStudio(code: String): Studio? = studios.find { it.code == code }
 }

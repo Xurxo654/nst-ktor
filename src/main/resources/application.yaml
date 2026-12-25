@@ -1,8 +1,9 @@
 ktor:
   deployment:
-    port: 8080
+    port: 8089
   application:
     modules:
       - nst.api.SerializationKt.configureSerialization
       - nst.api.DIKt.configureDependencyInjection
+      - nst.api.ExposedKt.configureExposed
       - nst.api.RoutingKt.configureRouting

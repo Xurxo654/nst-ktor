@@ -135,3 +135,11 @@ Rather than get bogged down by the tagging details now, I want to move on to the
 # 26-12-21
 ## Progress
 - updated tests of MediaRoutes based on new approach
+# 26-12-25
+## Update
+I've spent the last few day getting the front end up and running in KMP and have it a point where I want to actually persist some data and work on the connection of the front end to the backend. Therefore, I decided it was time to start actually using a database
+## Progress
+- added exposed and set up studios repository
+- created a postgres database
+- created a seed file for the studios table in postgres database
+- changed the port the app runs on so it doesn't collide with other apps

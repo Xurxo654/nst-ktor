@@ -3,7 +3,7 @@ package nst.api.repositories
 import nst.api.models.Studio
 
 interface StudioRepository {
-    fun allStudios(): List<Studio>
-    fun addStudio(studio: Studio)
-    fun getStudio(code: String): Studio?
+    suspend fun allStudios(): List<Studio>
+    suspend fun addStudio(studio: Studio)
+    suspend fun getStudio(code: String): Studio?
 }
