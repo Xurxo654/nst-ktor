@@ -74,6 +74,6 @@
 - [x] Application needs an endpoint to get image files
 - [x] Application should deliver a default file if the requested image file is not found
 # Form Errors
-- [ ] Application needs a data class to capture the validation errors in a post form
+- [x] Application needs a data class to capture the validation errors in a post form
 - [ ] 
 

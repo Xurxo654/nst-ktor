@@ -85,7 +85,13 @@ class StudioTest {
             header(HttpHeaders.ContentType, ContentType.Application.Json)
             setBody(studio)
         }
-        assertEquals(HttpStatusCode.BadRequest, response.status)
+        assertEquals(HttpStatusCode.Conflict, response.status)
+        val expected = FormError(
+            message = "Code GW is already in use.",
+            fieldErrors = listOf(FieldError("code", ErrorReason.ALREADY_EXISTS))
+        )
+        val actual = response.body<FormError>()
+        assertEquals(expected, actual)
     }
 
     @Test
