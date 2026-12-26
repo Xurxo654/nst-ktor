@@ -151,3 +151,4 @@ This can be accomplished by returning a data class with the bad request response
 - Added new error handling requirements
 - Created FormError class
 - updated duplicate studio code test
+- implemented new error message on studio post endpoint

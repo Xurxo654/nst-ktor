@@ -26,4 +26,10 @@ class DevStudioRepository: StudioRepository {
             .map(::studioDaoToModel)
             .firstOrNull()
     }
+
+    override suspend fun isCodeTaken(code: String): Boolean = withTransaction {
+        StudioDAO
+            .find { (StudioTable.code eq code) }
+            .count() > 0
+    }
 }

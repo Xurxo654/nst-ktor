@@ -3,7 +3,7 @@
 - [x] Studio data type should have a name, a unique shortcode
 - [x] Application needs a post endpoint to create studio
 - [x] post endpoint should not allow creation of duplicate studio codes
-  - [ ] application should return an error that the code already exists
+  - [x] application should return an error that the code already exists
 - [x] Application needs a get endpoint to retrieve all studios
 - [x] Application needs a get endpoint to retrieve a single studio
 # Scene

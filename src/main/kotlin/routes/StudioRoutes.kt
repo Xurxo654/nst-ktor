@@ -8,6 +8,9 @@ import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.route
 import kotlinx.serialization.SerializationException
+import nst.api.FormError
+import nst.api.ErrorReason
+import nst.api.FieldError
 import nst.api.models.Studio
 import nst.api.repositories.StudioRepository
 
@@ -26,6 +29,17 @@ fun Route.studioRoutes(repository: StudioRepository) {
         post {
             try {
                 val studio = call.receive<Studio>()
+
+                if (repository.isCodeTaken(studio.code)) {
+                    call.respond(
+                        HttpStatusCode.Conflict,
+                        FormError(
+                            message = "Code ${studio.code} is already in use.",
+                            fieldErrors = listOf(FieldError("code", ErrorReason.ALREADY_EXISTS))
+                        )
+                    )
+                    return@post
+                }
                 repository.addStudio(studio)
                 call.respond(HttpStatusCode.Created)
             } catch (_: SerializationException) {

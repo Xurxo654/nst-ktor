@@ -20,4 +20,8 @@ class ListStudioRepository: StudioRepository {
     }
 
     override suspend fun getStudio(code: String): Studio? = studios.find { it.code == code }
+
+    override suspend fun isCodeTaken(code: String): Boolean {
+        return studios.map { it.code }.contains(code)
+    }
 }
