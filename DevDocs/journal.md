@@ -149,3 +149,5 @@ Continuing to work with the front end the need for more robust error handling ha
 This can be accomplished by returning a data class with the bad request response that the frontend can process.
 ## Progress
 - Added new error handling requirements
+- Created FormError class
+- updated duplicate studio code test
