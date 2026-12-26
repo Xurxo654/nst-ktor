@@ -143,3 +143,9 @@ I've spent the last few day getting the front end up and running in KMP and have
 - created a postgres database
 - created a seed file for the studios table in postgres database
 - changed the port the app runs on so it doesn't collide with other apps
+# 26-12-26
+## Update
+Continuing to work with the front end the need for more robust error handling has arisen. Specifically, I need a way to communicate to the frontend what fields of a form are not valid.
+This can be accomplished by returning a data class with the bad request response that the frontend can process.
+## Progress
+- Added new error handling requirements

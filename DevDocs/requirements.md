@@ -3,6 +3,7 @@
 - [x] Studio data type should have a name, a unique shortcode
 - [x] Application needs a post endpoint to create studio
 - [x] post endpoint should not allow creation of duplicate studio codes
+  - [ ] application should return an error that the code already exists
 - [x] Application needs a get endpoint to retrieve all studios
 - [x] Application needs a get endpoint to retrieve a single studio
 # Scene
@@ -72,4 +73,7 @@
 # Image Files Endpoint
 - [x] Application needs an endpoint to get image files
 - [x] Application should deliver a default file if the requested image file is not found
+# Form Errors
+- [ ] Application needs a data class to capture the validation errors in a post form
+- [ ] 
 
