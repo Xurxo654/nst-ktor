@@ -4,6 +4,8 @@
 - [x] Application needs a post endpoint to create studio
 - [x] post endpoint should not allow creation of duplicate studio codes
   - [x] application should return an error that the code already exists
+- [ ] post endpoint should not allow creation of duplicate studio names
+  - [ ] application should return an error that the name already exists
 - [x] Application needs a get endpoint to retrieve all studios
 - [x] Application needs a get endpoint to retrieve a single studio
 # Scene

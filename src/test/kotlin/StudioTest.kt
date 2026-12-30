@@ -80,7 +80,7 @@ class StudioTest {
                 json()
             }
         }
-        val studio = Studio("GirlsWay", "GW")
+        val studio = Studio("GirlsWay 2", "GW")
         val response = client.post("/studios") {
             header(HttpHeaders.ContentType, ContentType.Application.Json)
             setBody(studio)
@@ -89,6 +89,30 @@ class StudioTest {
         val expected = FormError(
             message = "Failed server validation.",
             fieldErrors = listOf(FieldError("code", ErrorReason.ALREADY_EXISTS, "Code GW is already in use."))
+        )
+        val actual = response.body<FormError>()
+        assertEquals(expected, actual)
+    }
+
+    @Test
+    fun `cannot create studio with duplicate name`() = testApplication {
+        application {
+            configureTestApp()
+        }
+        val client = createClient {
+            install(ContentNegotiation) {
+                json()
+            }
+        }
+        val studio = Studio("girlsway", "GI")
+        val response = client.post("/studios") {
+            header(HttpHeaders.ContentType, ContentType.Application.Json)
+            setBody(studio)
+        }
+        assertEquals(HttpStatusCode.Conflict, response.status)
+        val expected = FormError(
+            message = "Failed server validation.",
+            fieldErrors = listOf(FieldError("name", ErrorReason.ALREADY_EXISTS, "Name girlsway is already in use."))
         )
         val actual = response.body<FormError>()
         assertEquals(expected, actual)

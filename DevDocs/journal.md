@@ -155,3 +155,7 @@ This can be accomplished by returning a data class with the bad request response
 # 26-12-26
 ## Progress
 - Updated Errors
+# 26-12-30
+## Progress
+- added requirement that studios cannot have the same name
+- Created test for new requirement
