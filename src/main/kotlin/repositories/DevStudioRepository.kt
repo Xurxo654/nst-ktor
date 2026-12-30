@@ -6,6 +6,8 @@ import nst.api.db.studioDaoToModel
 import nst.api.db.withTransaction
 import nst.api.models.Studio
 import org.jetbrains.exposed.v1.core.eq
+import org.jetbrains.exposed.v1.core.like
+import org.jetbrains.exposed.v1.core.lowerCase
 
 class DevStudioRepository: StudioRepository {
     override suspend fun addStudio(studio: Studio): Unit = withTransaction {
@@ -30,6 +32,12 @@ class DevStudioRepository: StudioRepository {
     override suspend fun isCodeTaken(code: String): Boolean = withTransaction {
         StudioDAO
             .find { (StudioTable.code eq code) }
+            .count() > 0
+    }
+
+    override suspend fun isNameTaken(name: String): Boolean = withTransaction {
+        StudioDAO
+            .find { StudioTable.name.lowerCase().like("%${name.lowercase()}%") }
             .count() > 0
     }
 }

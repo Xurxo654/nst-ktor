@@ -159,3 +159,4 @@ This can be accomplished by returning a data class with the bad request response
 ## Progress
 - added requirement that studios cannot have the same name
 - Created test for new requirement
+- Implemented no duplicate studio name requirement

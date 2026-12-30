@@ -29,14 +29,29 @@ fun Route.studioRoutes(repository: StudioRepository) {
         post {
             try {
                 val studio = call.receive<Studio>()
+                val nameError = if (repository.isNameTaken(studio.name)) {
+                    FieldError(
+                        "name",
+                        ErrorReason.ALREADY_EXISTS,
+                        "Name ${studio.name} is already in use."
+                    )
+                } else null
+                val codeError = if (repository.isCodeTaken(studio.code)) {
+                    FieldError(
+                        "code",
+                        ErrorReason.ALREADY_EXISTS,
+                        "Code ${studio.code} is already in use."
+                    )
+                } else null
+                val errors = listOfNotNull(nameError, codeError)
 
-                if (repository.isCodeTaken(studio.code)) {
+
+                if (errors.isNotEmpty()) {
                     call.respond(
                         HttpStatusCode.Conflict,
                         FormError(
                             message = "Failed server validation.",
-                            fieldErrors = listOf(
-                                FieldError("code", ErrorReason.ALREADY_EXISTS, "Code ${studio.code} is already in use."))
+                            fieldErrors = errors
                         )
                     )
                     return@post
@@ -44,8 +59,10 @@ fun Route.studioRoutes(repository: StudioRepository) {
                 repository.addStudio(studio)
                 call.respond(HttpStatusCode.Created)
             } catch (_: SerializationException) {
+                println("Serialization exception")
                 call.respond(HttpStatusCode.BadRequest)
-            } catch (_: IllegalArgumentException) {
+            } catch (e: IllegalArgumentException) {
+                println(e.message)
                 call.respond(HttpStatusCode.BadRequest)
             }
         }

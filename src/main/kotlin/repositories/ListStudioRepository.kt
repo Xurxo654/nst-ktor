@@ -24,4 +24,8 @@ class ListStudioRepository: StudioRepository {
     override suspend fun isCodeTaken(code: String): Boolean {
         return studios.map { it.code }.contains(code)
     }
+
+    override suspend fun isNameTaken(name: String): Boolean {
+        return studios.map { it.name.lowercase() }.contains(name.lowercase())
+    }
 }
