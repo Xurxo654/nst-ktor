@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 data class FormError(val message: String, val fieldErrors: List<FieldError> = emptyList())
 
 @Serializable
-data class FieldError(val field: String, val reason: ErrorReason)
+data class FieldError(val field: String, val reason: ErrorReason, val message: String)
 
 @Serializable
 enum class ErrorReason {

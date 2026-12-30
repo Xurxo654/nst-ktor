@@ -152,3 +152,6 @@ This can be accomplished by returning a data class with the bad request response
 - Created FormError class
 - updated duplicate studio code test
 - implemented new error message on studio post endpoint
+# 26-12-26
+## Progress
+- Updated Errors

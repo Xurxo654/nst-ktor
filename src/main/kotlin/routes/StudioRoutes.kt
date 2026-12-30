@@ -34,8 +34,9 @@ fun Route.studioRoutes(repository: StudioRepository) {
                     call.respond(
                         HttpStatusCode.Conflict,
                         FormError(
-                            message = "Code ${studio.code} is already in use.",
-                            fieldErrors = listOf(FieldError("code", ErrorReason.ALREADY_EXISTS))
+                            message = "Failed server validation.",
+                            fieldErrors = listOf(
+                                FieldError("code", ErrorReason.ALREADY_EXISTS, "Code ${studio.code} is already in use."))
                         )
                     )
                     return@post

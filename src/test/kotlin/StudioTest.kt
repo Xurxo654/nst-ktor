@@ -87,8 +87,8 @@ class StudioTest {
         }
         assertEquals(HttpStatusCode.Conflict, response.status)
         val expected = FormError(
-            message = "Code GW is already in use.",
-            fieldErrors = listOf(FieldError("code", ErrorReason.ALREADY_EXISTS))
+            message = "Failed server validation.",
+            fieldErrors = listOf(FieldError("code", ErrorReason.ALREADY_EXISTS, "Code GW is already in use."))
         )
         val actual = response.body<FormError>()
         assertEquals(expected, actual)
