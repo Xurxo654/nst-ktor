@@ -24,6 +24,7 @@ dependencies {
     implementation(libs.exposed.jdbc)
     implementation(libs.exposed.dao)
     implementation(libs.postgresql)
+    implementation(libs.exposed.datetime)
 
     testImplementation(kotlin("test"))
     testImplementation(ktorLibs.server.testHost)

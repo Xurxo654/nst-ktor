@@ -164,3 +164,7 @@ This can be accomplished by returning a data class with the bad request response
 ## Progress
 - defined requirements for date util
 - created date util
+- created people database table
+- created `PeopleRepository` Interface
+- created `ListPeopleRepository` Implementation
+- Refactored `PeopleRoutes` to use `PeopleRepository`
