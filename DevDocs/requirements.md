@@ -77,5 +77,6 @@
 - [x] Application should deliver a default file if the requested image file is not found
 # Form Errors
 - [x] Application needs a data class to capture the validation errors in a post form
-- [ ] 
-
+# Date Utility
+- [x] Should convert a ISO 8601 partial string date into a valid date with an associated precision
+- [x] Should convert a date an associated precision into a ISO 8601 partial string

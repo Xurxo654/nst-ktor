@@ -160,3 +160,7 @@ This can be accomplished by returning a data class with the bad request response
 - added requirement that studios cannot have the same name
 - Created test for new requirement
 - Implemented no duplicate studio name requirement
+# 26-12-31
+## Progress
+- defined requirements for date util
+- created date util
